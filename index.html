@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>文化與生活 · 完整對話</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fc;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', sans-serif;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .app-header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.3px;
+            background: linear-gradient(130deg, #C52A2A, #9B1D20);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .badge {
+            background: #FEF3C7;
+            color: #B45309;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .lang-switch {
+            background: #1f2a3e;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .lang-switch:hover {
+            background: #C52A2A;
+            transform: scale(0.97);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+
+        .hero-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 32px;
+            color: #1E2F3E;
+            letter-spacing: -0.2px;
+        }
+
+        .module-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+
+        .module-card {
+            background: white;
+            width: 200px;
+            padding: 20px 12px;
+            border-radius: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 28px -12px rgba(197, 42, 42, 0.2);
+            border-color: #ffe0e0;
+        }
+
+        .module-emoji {
+            font-size: 2.4rem;
+        }
+
+        .module-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #C52A2A;
+            margin: 8px 0 4px;
+        }
+
+        .game-panel {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 28px;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+            display: none;
+        }
+
+        .game-panel.active {
+            display: block;
+            animation: fadeSlide 0.35s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .panel-header {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #C52A2A;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #edf0f3;
+            padding-bottom: 16px;
+        }
+
+        .nav-pill {
+            background: transparent;
+            border: none;
+            padding: 8px 28px;
+            border-radius: 100px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #4b5e6c;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-pill.active {
+            background: #C52A2A;
+            color: white;
+            box-shadow: 0 4px 10px rgba(197,42,42,0.2);
+        }
+
+        .nav-pill:hover:not(.active) {
+            background: #f0f2f6;
+            color: #C52A2A;
+        }
+
+        .scene-jump-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 28px;
+            background: #f8fafd;
+            padding: 12px 16px;
+            border-radius: 80px;
+        }
+
+        .jump-btn {
+            background: #eef2f8;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2c4c5c;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .jump-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        .theatre-card {
+            background: #fefaf5;
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 32px;
+            border: 1px solid #ffe6d5;
+            scroll-margin-top: 100px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-left: 4px solid #C52A2A;
+            padding-left: 16px;
+        }
+
+        .scene-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #cb3a2e;
+        }
+
+        .play-all-circle {
+            background: #C52A2A;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.15s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .play-all-circle:hover {
+            transform: scale(0.95);
+            background: #a12424;
+        }
+
+        .dialog-line {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 12px 10px;
+            border-bottom: 1px dashed #f0e0d0;
+            cursor: pointer;
+            transition: background 0.15s;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .dialog-line:hover {
+            background: #fff3bf;
+        }
+
+        .dialog-line:hover::after {
+            content: attr(data-translation);
+            position: absolute;
+            left: 80px;
+            bottom: -45px;
+            background: #2c3e2f;
+            color: #f9f3d9;
+            font-size: 18px;
+            padding: 8px 22px;
+            border-radius: 28px;
+            white-space: nowrap;
+            z-index: 200;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+            pointer-events: none;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 640px) {
+            .dialog-line:hover::after {
+                white-space: normal;
+                left: 10px;
+                bottom: -55px;
+                font-size: 16px;
+                max-width: 90%;
+                padding: 6px 16px;
+            }
+        }
+
+        .character {
+            font-weight: 700;
+            min-width: 75px;
+            color: #9B5E2C;
+            font-size: 0.9rem;
+        }
+
+        .yue-text {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #1f2a3e;
+            flex: 1;
+        }
+
+        .audio-icon {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #C52A2A;
+            opacity: 0.7;
+            transition: 0.1s;
+        }
+
+        .audio-icon:hover {
+            opacity: 1;
+        }
+
+        .tip-text {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #7e8c9e;
+            margin-top: 32px;
+            border-top: 1px solid #eef2f6;
+            padding-top: 20px;
+        }
+
+        .sub-scene-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .sub-scene-btn {
+            background: #eef2f8;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .sub-scene-btn.active {
+            background: #C52A2A;
+            color: white;
+        }
+
+        .options-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .option-pill {
+            background: #f1f3f7;
+            padding: 8px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.1s;
+        }
+        .option-pill.selected {
+            background: #C52A2A;
+            color: white;
+        }
+        .action-btn {
+            background: #C52A2A;
+            border: none;
+            padding: 8px 28px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+        .match-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .match-card {
+            background: #fefcf5;
+            padding: 14px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+        }
+        .match-card:hover {
+            background: #fff3bf;
+        }
+        .match-card.matched {
+            background: #c8e6d9;
+            text-decoration: line-through;
+            pointer-events: none;
+        }
+        .scene-group { display: none; }
+        .scene-group.active-group { display: block; }
+    </style>
+</head>
+<body>
+<div class="app-header">
+    <div><span class="brand">文化與生活</span><span class="badge">繁簡切換</span></div>
+    <button class="lang-switch" id="langToggleBtn">📖 简体切换</button>
+</div>
+
+<div class="container">
+    <div class="hero-title" id="mainTitle">🎙️ 懸浮句子➔點擊發聲</div>
+
+    <div class="module-grid">
+        <div class="module-card" data-module="theatre"><div class="module-emoji">🎭</div><h3>對話小劇場</h3><p>11個完整場景</p></div>
+        <div class="module-card" data-module="listen"><div class="module-emoji">🎧</div><h3>聽力挑戰</h3></div>
+        <div class="module-card" data-module="match"><div class="module-emoji">🃏</div><h3>詞彙配對</h3></div>
+    </div>
+
+    <div id="theatrePanel" class="game-panel active">
+        <div class="panel-header">🗣️ 角色扮演・完整對話</div>
+        <div class="section-nav">
+            <button class="nav-pill active" data-cat="food">🍜 飲食篇</button>
+            <button class="nav-pill" data-cat="life">🧭 生活篇</button>
+            <button class="nav-pill" data-cat="shopping">🛍️ 購物篇</button>
+        </div>
+
+        <div id="cat-food" class="scene-group active-group">
+            <div class="scene-jump-strip"><button class="jump-btn" data-target="teaHouseCard">🥢 茶餐廳</button><button class="jump-btn" data-target="streetSnackCard">🍢 街頭小食</button><button class="jump-btn" data-target="dimSumCard">🥟 酒樓點心</button></div>
+            <div id="teaHouseCard" class="theatre-card"></div><div id="streetSnackCard" class="theatre-card"></div><div id="dimSumCard" class="theatre-card"></div>
+        </div>
+        <div id="cat-life" class="scene-group">
+            <div class="scene-jump-strip"><button class="jump-btn" data-target="meetFriendCard">👫 約朋友</button><button class="jump-btn" data-target="newYearCard">🧧 新年活動</button><button class="jump-btn" data-target="bookingCard">📞 訂位</button><button class="jump-btn" data-target="askroadGroupCard">🚏 問路合輯</button><button class="jump-btn" data-target="oceanParkCard">🐼 海洋公園</button></div>
+            <div id="meetFriendCard" class="theatre-card"></div><div id="newYearCard" class="theatre-card"></div><div id="bookingCard" class="theatre-card"></div><div id="askroadGroupCard" class="theatre-card"></div><div id="oceanParkCard" class="theatre-card"></div>
+        </div>
+        <div id="cat-shopping" class="scene-group">
+            <div class="scene-jump-strip"><button class="jump-btn" data-target="fashionShopCard">👗 時裝店</button><button class="jump-btn" data-target="supermarketCard">🛒 超市</button><button class="jump-btn" data-target="electricalShopCard">📱 電器店</button></div>
+            <div id="fashionShopCard" class="theatre-card"></div><div id="supermarketCard" class="theatre-card"></div><div id="electricalShopCard" class="theatre-card"></div>
+        </div>
+    </div>
+
+    <div id="listenPanel" class="game-panel">
+        <div class="panel-header">🎧 聽力小挑戰</div>
+        <div class="options-row" id="listenOptions"></div>
+        <button class="action-btn check-listen">✓ 提交</button>
+        <div class="result-feedback" id="listenRes" style="text-align:center; margin-top:16px;"></div>
+    </div>
+
+    <div id="matchPanel" class="game-panel">
+        <div class="panel-header">🃏 粵普配對</div>
+        <div class="match-grid" id="matchGrid"></div>
+        <div class="result-feedback" id="matchResult" style="text-align:center;"></div>
+    </div>
+</div>
+
+<script>
+    // ======================= 課件數據直接嵌入 =======================
+    const lessonData = {
+        "version": "1.0",
+        "scenes": {
+            "teaHouseCard": {
+                "title": "茶餐廳",
+                "lines": [
+                    { "role": "侍應", "line": "兩位，歡迎光臨，請問要食啲咩？", "trans_tw": "兩位，歡迎光臨，請問要吃點什麼？", "trans_cn": "两位，欢迎光临，请问要吃点什么？" },
+                    { "role": "食客A", "line": "唔該，餐牌睇吓。我想叫碗雲吞麵，加多碟油菜。", "trans_tw": "麻煩你，菜單看一下。我想點碗雲吞麵，加一碟油菜。", "trans_cn": "麻烦你，菜单看一下。我想点碗云吞面，加一碟油菜。" },
+                    { "role": "侍應", "line": "雲吞麵今日賣晒喎，轉牛腩麵好唔好？", "trans_tw": "雲吞麵今天賣完了，轉牛腩麵好不好？", "trans_cn": "云吞面今天卖完了，转牛腩面好不好？" },
+                    { "role": "食客A", "line": "咁轉牛腩麵啦，唔該晒。", "trans_tw": "那就轉牛腩麵，謝謝。", "trans_cn": "那就转牛腩面，谢谢。" },
+                    { "role": "食客B", "line": "我要個揚州炒飯，仲有杯凍檸茶，走甜少冰，唔該。", "trans_tw": "我要揚州炒飯，還有凍檸茶，不加糖, 少冰，謝謝。", "trans_cn": "我要扬州叉烧炒饭，还有冻柠茶，不加糖, 少冰，谢谢。" },
+                    { "role": "食客B", "line": "我個炒飯要少油，得唔得？", "trans_tw": "我的炒飯要少油，可以嗎？", "trans_cn": "我的炒饭要少油，可以吗？" },
+                    { "role": "侍應", "line": "可以，冇問題。仲想唔想試吓是日靚湯？", "trans_tw": "可以，沒問題。還想不想試今天的例湯？", "trans_cn": "可以，没问题。还想不想试今天的例汤？" },
+                    { "role": "食客A", "line": "好呀，要一碗。快啲嚟，好肚餓。", "trans_tw": "好啊，要一碗。快點上，很餓。", "trans_cn": "好啊，要一碗。快点上，很饿。" },
+                    { "role": "侍應", "line": "好，等一陣，馬上到。", "trans_tw": "好，等一下，馬上來。", "trans_cn": "好，等一下，马上来。" },
+                    { "role": "食客B", "line": "侍應，埋單唔該，分開俾錢。", "trans_tw": "服務員，買單謝謝，分開付。", "trans_cn": "服务员，买单谢谢，分开付。" },
+                    { "role": "侍應", "line": "總共$128，多謝晒。", "trans_tw": "總共128元，非常感謝。", "trans_cn": "总共128元，非常感谢。" }
+                ]
+            },
+            "streetSnackCard": {
+                "title": "街頭小食",
+                "lines": [
+                    { "role": "朋友A", "line": "嘩，前面有檔雞蛋仔好香啊，你食唔食？", "trans_tw": "哇，前面有攤雞蛋仔好香啊，你吃不吃？", "trans_cn": "哇，前面有摊鸡蛋仔好香啊，你吃不吃？" },
+                    { "role": "朋友B", "line": "梗係食啦！我要原味，脆啲嘅。", "trans_tw": "當然吃！我要原味，脆一點的。", "trans_cn": "当然吃！我要原味，脆一点的。" },
+                    { "role": "檔主", "line": "好，等兩分鐘。隔籬檔魚蛋好好味，你哋都可以試吓。", "trans_tw": "好，等兩分鐘。旁邊攤的魚蛋很好吃，你們也可以試試。", "trans_cn": "好，等两分钟。旁边摊的鱼蛋很好吃，你们也可以试试。" },
+                    { "role": "朋友A", "line": "咁要一串魚蛋，一碗碗仔翅。", "trans_tw": "那要一串魚蛋，一碗碗仔翅。", "trans_cn": "那要一串鱼蛋，一碗碗仔翅。" },
+                    { "role": "朋友B", "line": "你試吓呢粒燒賣，好彈牙。", "trans_tw": "你嚐嚐這顆燒賣，很Q彈。", "trans_cn": "你尝尝这颗烧卖，很Q弹。" },
+                    { "role": "朋友A", "line": "真係好好味！香港街頭小食真係世界級。", "trans_tw": "真的很好吃！香港街頭小吃真是世界級。", "trans_cn": "真的很好吃！香港街头小吃真是世界级。" },
+                    { "role": "朋友B", "line": "仲有格仔餅呀，加煉奶超正。", "trans_tw": "還有格子餅，加煉乳超棒。", "trans_cn": "还有格子饼，加炼乳超棒。" },
+                    { "role": "朋友A", "line": "好，一於買埋。", "trans_tw": "好，那就一起買。", "trans_cn": "好，那就一起买。" }
+                ]
+            },
+            "dimSumCard": {
+                "title": "酒樓點心",
+                "lines": [
+                    { "role": "食客A", "line": "呢度點心好出名架，試吓啦。", "trans_tw": "這裡點心很出名，嚐嚐看。", "trans_cn": "这里点心很出名，尝尝看。" },
+                    { "role": "食客B", "line": "好呀，咁多人幫襯，啲嘢肯定唔錯。", "trans_tw": "好啊，這麼多人光顧，東西一定不錯。", "trans_cn": "好啊，这么多人光顾，东西一定不错。" },
+                    { "role": "食客A", "line": "你鍾意食咩點心？", "trans_tw": "你喜歡吃什麼點心？", "trans_cn": "你喜欢吃什么点心？" },
+                    { "role": "食客B", "line": "最鍾意蝦餃、燒賣，蘿蔔糕同鳳爪我都好鍾意。", "trans_tw": "最喜歡蝦餃、燒賣，蘿蔔糕和鳳爪我也很喜歡。", "trans_cn": "最喜欢虾饺、烧卖，萝卜糕和凤爪我也很喜欢。" },
+                    { "role": "侍應", "line": "唔好意思，蘿蔔糕賣晒，轉馬蹄糕好唔好？", "trans_tw": "不好意思，蘿蔔糕賣完了，換馬蹄糕好不好？", "trans_cn": "不好意思，萝卜糕卖完了，换马蹄糕好不好？" },
+                    { "role": "食客B", "line": "好呀，馬蹄糕清甜。仲有冇柴魚花生粥？", "trans_tw": "好啊，馬蹄糕清甜。還有柴魚花生粥嗎？", "trans_cn": "好啊，马蹄糕清甜。还有柴鱼花生粥吗？" },
+                    { "role": "侍應", "line": "賣晒，皮蛋瘦肉粥得唔得？", "trans_tw": "賣完了，皮蛋瘦肉粥可以嗎？", "trans_cn": "卖完了，皮蛋瘦肉粥可以吗？" },
+                    { "role": "食客A", "line": "OK，嚟一碗。你試吓個蝦餃，好正㗎。", "trans_tw": "OK，來一碗。你嚐嚐蝦餃，很棒。", "trans_cn": "OK，来一碗。你尝尝虾饺，很棒。" },
+                    { "role": "食客B", "line": "好好味！下次輪到我請你食。", "trans_tw": "很好吃！下次換我請你吃。", "trans_cn": "很好吃！下次换我请你吃。" }
+                ]
+            },
+            "meetFriendCard": {
+                "title": "約朋友",
+                "lines": [
+                    { "role": "朋友A", "line": "星期六得唔得閒？一齊出去行下。", "trans_tw": "星期六有空嗎？一起出去逛逛。", "trans_cn": "星期六有空吗？一起出去逛逛。" },
+                    { "role": "朋友B", "line": "好呀，去邊度？", "trans_tw": "好啊，去哪裡？", "trans_cn": "好啊，去哪里？" },
+                    { "role": "朋友A", "line": "去旺角行街，順便食茶餐廳。", "trans_tw": "去旺角逛街，順便吃茶餐廳。", "trans_cn": "去旺角逛街，顺便吃茶餐厅。" },
+                    { "role": "朋友B", "line": "幾點鐘等？", "trans_tw": "幾點鐘等？", "trans_cn": "几点钟等？" },
+                    { "role": "朋友A", "line": "兩點喺地鐵站大堂等，OK嗎？", "trans_tw": "兩點在地鐵站大廳等，OK嗎？", "trans_cn": "两点在地铁站大厅等，OK吗？" },
+                    { "role": "朋友B", "line": "OK，到時見，唔好甩底呀。", "trans_tw": "OK，到時見，別爽約喔。", "trans_cn": "OK，到时见，别爽约喔。" },
+                    { "role": "朋友A", "line": "放心，我一定到。", "trans_tw": "放心，我一定到。", "trans_cn": "放心，我一定到。" }
+                ]
+            },
+            "newYearCard": {
+                "title": "新年活動",
+                "lines": [
+                    { "role": "後輩", "line": "新年快樂！恭喜發財，身體健康。", "trans_tw": "新年快樂！恭喜發財，身體健康。", "trans_cn": "新年快乐！恭喜发财，身体健康。" },
+                    { "role": "長輩", "line": "哈哈，乖啦，呢封利是俾你。", "trans_tw": "哈哈，乖，這封紅包給你。", "trans_cn": "哈哈，乖，这封红包给你。" },
+                    { "role": "後輩", "line": "多謝！今晚會去行年宵，買年花同揮春。", "trans_tw": "謝謝！今晚會去逛年宵，買年花和春聯。", "trans_cn": "谢谢！今晚会去逛年宵，买年花和春联。" },
+                    { "role": "長輩", "line": "記得食年糕，步步高升呀。", "trans_tw": "記得吃年糕，步步高升。", "trans_cn": "记得吃年糕，步步高升。" },
+                    { "role": "後輩", "line": "知道，仲會睇舞獅表演。", "trans_tw": "知道，還會看舞獅表演。", "trans_cn": "知道，还会看舞狮表演。" },
+                    { "role": "長輩", "line": "玩得開心啲！", "trans_tw": "玩得開心點！", "trans_cn": "玩得开心点！" }
+                ]
+            },
+            "bookingCard": {
+                "title": "餐廳訂位",
+                "lines": [
+                    { "role": "顧客", "line": "你好，我想訂枱，今晚七點，四位。", "trans_tw": "你好，我想訂位，今晚七點，四位。", "trans_cn": "你好，我想订位，今晚七点，四位。" },
+                    { "role": "侍應", "line": "請問有冇窗邊位要求？", "trans_tw": "請問有靠窗位置的要求嗎？", "trans_cn": "请问有靠窗位置的要求吗？" },
+                    { "role": "顧客", "line": "最好有，唔該。我姓陳。", "trans_tw": "最好有，謝謝。我姓陳。", "trans_cn": "最好有，谢谢。我姓陈。" },
+                    { "role": "侍應", "line": "留低電話號碼可以嗎？", "trans_tw": "留下電話號碼可以嗎？", "trans_cn": "留下电话号码可以吗？" },
+                    { "role": "顧客", "line": "91234567，如果改時間會再打嚟。", "trans_tw": "91234567，如果改時間會再打來。", "trans_cn": "91234567，如果改时间会再打来。" },
+                    { "role": "侍應", "line": "收到，到時見。", "trans_tw": "收到，到時見。", "trans_cn": "收到，到时见。" }
+                ]
+            },
+            "oceanParkCard": {
+                "title": "海洋公園",
+                "lines": [
+                    { "role": "朋友A", "line": "我哋首先去買飛，你有冇學生證？", "trans_tw": "我們先去買票，你有沒有學生證？", "trans_cn": "我们先去买票，你有没有学生证？" },
+                    { "role": "朋友B", "line": "有呀，學生票平好多。", "trans_tw": "有啊，學生票便宜很多。", "trans_cn": "有啊，学生票便宜很多。" },
+                    { "role": "朋友A", "line": "跟住去睇熊貓，之後睇海洋劇場。", "trans_tw": "接著去看熊貓，之後看海洋劇場。", "trans_cn": "接着去看熊猫，之后看海洋剧场。" },
+                    { "role": "朋友B", "line": "幾點鐘海洋劇場？", "trans_tw": "幾點鐘海洋劇場？", "trans_cn": "几点钟海洋剧场？" },
+                    { "role": "朋友A", "line": "兩點半，我哋早啲去搵位。", "trans_tw": "兩點半，我們早點去找位子。", "trans_cn": "两点半，我们早点去找位子。" },
+                    { "role": "朋友B", "line": "睇完之後喺纜車站等，好唔好？", "trans_tw": "看完之後在纜車站等，好不好？", "trans_cn": "看完之后在缆车站等，好不好？" },
+                    { "role": "朋友A", "line": "好，唔好走失呀。", "trans_tw": "好，別走散了。", "trans_cn": "好，别走散了。" }
+                ]
+            },
+            "fashionShopCard": {
+                "title": "時裝店",
+                "lines": [
+                    { "role": "店員", "line": "你好，隨便睇吓，有需要可以叫我。", "trans_tw": "你好，隨便看看，有需要可以叫我。", "trans_cn": "你好，随便看看，有需要可以叫我。" },
+                    { "role": "顧客", "line": "我想問吓呢件衫幾多錢？", "trans_tw": "我想問這件衣服多少錢？", "trans_cn": "我想问这件衣服多少钱？" },
+                    { "role": "店員", "line": "呢件 $199，而家做緊八折。", "trans_tw": "這件199元，現在打八折。", "trans_cn": "这件199元，现在打八折。" },
+                    { "role": "顧客", "line": "有冇大一個碼？同埋有其他顏色嗎？", "trans_tw": "有沒有大一個尺碼？還有其他顏色嗎？", "trans_cn": "有没有大一个尺码？还有其他颜色吗？" },
+                    { "role": "店員", "line": "有，藍色同黑色都有大碼。", "trans_tw": "有，藍色和黑色都有大碼。", "trans_cn": "有，蓝色和黑色都有大码。" },
+                    { "role": "顧客", "line": "可唔可以試身？", "trans_tw": "可以試穿嗎？", "trans_cn": "可以试穿吗？" },
+                    { "role": "店員", "line": "可以，試身室喺前面轉右。", "trans_tw": "可以，試衣間在前面右轉。", "trans_cn": "可以，试衣间在前面右转。" },
+                    { "role": "顧客", "line": "我要呢件藍色，唔該。", "trans_tw": "我要這件藍色，謝謝。", "trans_cn": "我要这件蓝色，谢谢。" },
+                    { "role": "店員", "line": "好，而家幫你包起。", "trans_tw": "好，現在幫你包起來。", "trans_cn": "好，现在帮你包起来。" },
+                    { "role": "顧客", "line": "尋日買嘅衫有污漬，想換過件。", "trans_tw": "昨天買的衣服有污漬，想換一件。", "trans_cn": "昨天买的衣服有污渍，想换一件。" },
+                    { "role": "店員", "line": "唔好意思，我哋幫你睇吓。有冇單據？", "trans_tw": "不好意思，我們幫你看看。有收據嗎？", "trans_cn": "不好意思，我们帮你看看。有收据吗？" },
+                    { "role": "顧客", "line": "有，呢度。", "trans_tw": "有，在這裡。", "trans_cn": "有，在这里。" },
+                    { "role": "店員", "line": "可以，即刻換件新嘅俾你。", "trans_tw": "可以，立刻換件新的給你。", "trans_cn": "可以，立刻换件新的给你。" }
+                ]
+            },
+            "supermarketCard": {
+                "title": "超市",
+                "lines": [
+                    { "role": "顧客", "line": "我想問吓啲洗頭水放喺邊個貨架？", "trans_tw": "我想問洗髮水放在哪個貨架？", "trans_cn": "我想问洗发水放在哪个货架？" },
+                    { "role": "店員", "line": "喺第三行，轉左就見到。", "trans_tw": "在第三排，左轉就看到。", "trans_cn": "在第三排，左转就看到。" },
+                    { "role": "顧客", "line": "呢個牌子有冇優惠？", "trans_tw": "這個牌子有優惠嗎？", "trans_cn": "这个牌子有优惠吗？" },
+                    { "role": "店員", "line": "而家買兩件有八折。", "trans_tw": "現在買兩件有八折。", "trans_cn": "现在买两件有八折。" },
+                    { "role": "顧客", "line": "咁我要兩支。", "trans_tw": "那我拿兩支。", "trans_cn": "那我拿两支。" },
+                    { "role": "顧客", "line": "請問你有冇會員卡？可以儲積分換禮品。", "trans_tw": "請問你有會員卡嗎？可以儲積分換禮品。", "trans_cn": "请问你有会员卡吗？可以储积分换礼品。" },
+                    { "role": "店員", "line": "好，麻煩幫我儲積分。", "trans_tw": "好，麻煩幫我儲積分。", "trans_cn": "好，麻烦帮我储积分。" }
+                ]
+            },
+            "electricalShopCard": {
+                "title": "電器店",
+                "lines": [
+                    { "role": "顧客", "line": "我想睇吓風扇，有冇好介紹？", "trans_tw": "我想看一下風扇，有好介紹嗎？", "trans_cn": "我想看一下风扇，有好介绍吗？" },
+                    { "role": "店員", "line": "呢把靜音風扇好受歡迎，$499。", "trans_tw": "這把靜音風扇很受歡迎，499元。", "trans_cn": "这把静音风扇很受欢迎，499元。" },
+                    { "role": "顧客", "line": "有冇保養？", "trans_tw": "有保養嗎？", "trans_cn": "有保养吗？" },
+                    { "role": "店員", "line": "一年原廠保養，包零件。", "trans_tw": "一年原廠保養，包含零件。", "trans_cn": "一年原厂保养，包含零件。" },
+                    { "role": "顧客", "line": "可唔可以信用卡分期？", "trans_tw": "可以用信用卡分期嗎？", "trans_cn": "可以用信用卡分期吗？" },
+                    { "role": "店員", "line": "可以，分三期免息。", "trans_tw": "可以，分三期免息。", "trans_cn": "可以，分三期免息。" },
+                    { "role": "顧客", "line": "咁我要一把，唔該。", "trans_tw": "那我拿一把，謝謝。", "trans_cn": "那我拿一把，谢谢。" }
+                ]
+            },
+            "askroadGroupCard": {
+                "subScenes": {
+                    "mtr": {
+                        "icon": "🚇",
+                        "title": "地鐵站",
+                        "lines": [
+                            { "role": "路人", "line": "唔好意思，去地鐵站點行？", "trans_tw": "不好意思，去地鐵站怎麼走？", "trans_cn": "不好意思，去地铁站怎么走？" },
+                            { "role": "市民", "line": "前面直行，見到紅綠燈轉右就到。", "trans_tw": "前面直走，看到紅綠燈右轉就到。", "trans_cn": "前面直走，看到红绿灯右转就到。" },
+                            { "role": "路人", "line": "大約要行幾耐？", "trans_tw": "大約要走多久？", "trans_cn": "大约要走多久？" },
+                            { "role": "市民", "line": "五分鐘左右，好近㗎。", "trans_tw": "五分鐘左右，很近的。", "trans_cn": "五分钟左右，很近的。" }
+                        ]
+                    },
+                    "bus": {
+                        "icon": "🚌",
+                        "title": "巴士轉乘",
+                        "lines": [
+                            { "role": "路人", "line": "搭咩巴士可以去旺角？", "trans_tw": "搭什麼巴士可以去旺角？", "trans_cn": "搭什么巴士可以去旺角？" },
+                            { "role": "市民", "line": "搭1A或者9號，銀行中心落車。", "trans_tw": "搭1A或9號，銀行中心下車。", "trans_cn": "搭1A或9号，银行中心下车。" },
+                            { "role": "路人", "line": "邊度有站？", "trans_tw": "哪裡有站？", "trans_cn": "哪里有站？" },
+                            { "role": "市民", "line": "出門口右邊就係巴士站。", "trans_tw": "出門右邊就是巴士站。", "trans_cn": "出门右边就是巴士站。" }
+                        ]
+                    },
+                    "tour": {
+                        "icon": "🏞️",
+                        "title": "觀光景點",
+                        "lines": [
+                            { "role": "遊客", "line": "請問天星碼頭點去？", "trans_tw": "請問天星碼頭怎麼去？", "trans_cn": "请问天星码头怎么去？" },
+                            { "role": "市民", "line": "行過去大約十五分鐘，或者搭地鐵一個站。", "trans_tw": "步行過去大約十五分鐘，或者搭地鐵一個站。", "trans_cn": "步行过去大约十五分钟，或者搭地铁一个站。" },
+                            { "role": "遊客", "line": "搭地鐵邊個出口？", "trans_tw": "搭地鐵哪個出口？", "trans_cn": "搭地铁哪个出口？" },
+                            { "role": "市民", "line": "A出口，一出就見到。", "trans_tw": "A出口，一出就看到。", "trans_cn": "A出口，一出就看到。" }
+                        ]
+                    }
+                }
+            }
+        },
+        "listenChallenge": {
+            "options": [
+                { "text_tw": "咖哩魚蛋好辣但好正", "text_cn": "咖哩鱼蛋好辣但好正", "correct": true },
+                { "text_tw": "魚蛋唔辣，淡茂茂", "text_cn": "鱼蛋唔辣，淡茂茂", "correct": false },
+                { "text_tw": "魚蛋好難食", "text_cn": "鱼蛋好难食", "correct": false }
+            ]
+        },
+        "matchGame": {
+            "pairs": [
+                { "yue": "雞蛋仔", "trans_tw": "雞蛋仔", "trans_cn": "鸡蛋仔", "key": "egg_puff" },
+                { "yue": "燒賣", "trans_tw": "燒賣", "trans_cn": "烧卖", "key": "siu_mai" },
+                { "yue": "港式奶茶", "trans_tw": "港式奶茶", "trans_cn": "港式奶茶", "key": "milk_tea" },
+                { "yue": "蛋撻", "trans_tw": "蛋撻", "trans_cn": "蛋挞", "key": "egg_tart" }
+            ]
+        }
+    };
+
+    // ======================= 全局變量 =======================
+    let currentLang = 'tw';
+    let activePlaying = false;
+    let activeContainer = null;
+    let selectedMatchCard = null;
+    let currentAudio = null;           // 追蹤正在播放的本地音頻物件
+
+    // ======================= 音頻配置（使用相對路徑） =======================
+    const audioConfig = {
+        teaHouseCard: { folder: "audio/food", code: "teahouse", count: 11 },
+        streetSnackCard: { folder: "audio/food", code: "streetsnack", count: 8 },
+        dimSumCard: { folder: "audio/food", code: "dimsum", count: 9 },
+        meetFriendCard: { folder: "audio/life", code: "meetfriend", count: 7 },
+        newYearCard: { folder: "audio/life", code: "newyear", count: 6 },
+        bookingCard: { folder: "audio/life", code: "booking", count: 6 },
+        oceanParkCard: { folder: "audio/life", code: "oceanpark", count: 7 },
+        fashionShopCard: { folder: "audio/shopping", code: "fashion", count: 13 },
+        supermarketCard: { folder: "audio/shopping", code: "supermarket", count: 7 },
+        electricalShopCard: { folder: "audio/shopping", code: "electrical", count: 7 },
+        askroad_mtr: { folder: "audio/life", code: "askroad_mtr", count: 4 },
+        askroad_bus: { folder: "audio/life", code: "askroad_bus", count: 4 },
+        askroad_tour: { folder: "audio/life", code: "askroad_tour", count: 4 }
+    };
+
+    // ======================= 播放核心（改良版：支援立即停止） =======================
+    function playAudioOrTTS(text, cardId, lineIdx) {
+        return new Promise((resolve) => {
+            const config = audioConfig[cardId];
+            if (config && lineIdx !== undefined && lineIdx >= 0 && lineIdx < config.count) {
+                const url = `${config.folder}/${config.code}_${String(lineIdx+1).padStart(2,'0')}.mp3`;
+                const audio = new Audio(url);
+                let isLocallyHandled = false;
+                
+                const cleanupAndResolve = () => {
+                    if (currentAudio === audio) currentAudio = null;
+                    resolve();
+                };
+                
+                audio.oncanplaythrough = () => {
+                    if (isLocallyHandled) return;
+                    isLocallyHandled = true;
+                    // 播放前先停止任何正在播放的音頻
+                    if (currentAudio) {
+                        currentAudio.pause();
+                        currentAudio.src = '';
+                        currentAudio = null;
+                    }
+                    
+                    audio.play().then(() => {
+                        currentAudio = audio;
+                        audio.onended = () => {
+                            if (currentAudio === audio) currentAudio = null;
+                            setTimeout(cleanupAndResolve, 300);
+                        };
+                    }).catch(() => fallbackTTS());
+                };
+                audio.onerror = () => {
+                    if (isLocallyHandled) return;
+                    isLocallyHandled = true;
+                    fallbackTTS();
+                };
+                audio.load();
+                
+                function fallbackTTS() {
+                    if (currentAudio) {
+                        currentAudio.pause();
+                        currentAudio.src = '';
+                        currentAudio = null;
+                    }
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'zh-HK';
+                    utterance.rate = 0.85;
+                    utterance.onend = cleanupAndResolve;
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.speak(utterance);
+                }
+            } else {
+                // 無音頻配置，直接 TTS
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio.src = '';
+                    currentAudio = null;
+                }
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-HK';
+                utterance.rate = 0.85;
+                utterance.onend = resolve;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+        });
+    }
+
+    async function playSingle(cardId, sentence, idx) {
+        if (activePlaying) stopPlaying();
+        await playAudioOrTTS(sentence, cardId, idx);
+    }
+
+    function stopPlaying() {
+        activePlaying = false;
+        window.speechSynthesis.cancel();
+        
+        // 立即停止正在播放的本地音頻
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.src = '';
+            currentAudio = null;
+        }
+        
+        document.querySelectorAll('.play-all-circle').forEach(btn => btn.innerHTML = '▶');
+    }
+
+    async function playSentences(cardId, sentences, container) {
+        if (activePlaying && activeContainer === container) {
+            stopPlaying();
+            return;
+        }
+        stopPlaying();
+        activePlaying = true;
+        activeContainer = container;
+        const circleBtn = container.querySelector('.play-all-circle');
+        if (circleBtn) circleBtn.innerHTML = '⏸';
+        
+        for (let i = 0; i < sentences.length; i++) {
+            if (!activePlaying) break;
+            await playAudioOrTTS(sentences[i], cardId, i);
+        }
+        if (activePlaying) {
+            activePlaying = false;
+            if (circleBtn) circleBtn.innerHTML = '▶';
+        }
+    }
+
+    // ======================= 渲染劇場卡片 =======================
+    function buildTheatreCard(containerId, sceneData) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const lines = sceneData.lines;
+        const title = sceneData.title;
+        container.innerHTML = `<div class="card-header"><span class="scene-title">📌 ${title}</span><button class="play-all-circle">▶</button></div><div class="lines-area"></div>`;
+        const linesDiv = container.querySelector('.lines-area');
+        const plainSentences = lines.map(l => l.line);
+        
+        lines.forEach((l, idx) => {
+            const div = document.createElement('div');
+            div.className = 'dialog-line';
+            div.setAttribute('data-translation-tw', l.trans_tw);
+            div.setAttribute('data-translation-cn', l.trans_cn);
+            div.setAttribute('data-translation', currentLang === 'tw' ? l.trans_tw : l.trans_cn);
+            div.innerHTML = `<span class="character">${l.role}：</span><span class="yue-text">${l.line}</span><button class="audio-icon">🎵</button>`;
+            div.onclick = (e) => { if (!e.target.classList.contains('audio-icon')) playSingle(containerId, l.line, idx); };
+            div.querySelector('.audio-icon').onclick = (e) => { e.stopPropagation(); playSingle(containerId, l.line, idx); };
+            linesDiv.appendChild(div);
+        });
+        
+        const circle = container.querySelector('.play-all-circle');
+        circle.onclick = (e) => { e.stopPropagation(); playSentences(containerId, plainSentences, container); };
+    }
+
+    function buildAskroadCard(sceneData) {
+        const container = document.getElementById('askroadGroupCard');
+        if (!container) return;
+        const subScenes = sceneData.subScenes;
+        container.innerHTML = `<div class="card-header"><span class="scene-title">📍 問路合輯</span><button class="play-all-circle">▶</button></div><div class="sub-scene-group">${Object.keys(subScenes).map((key, i) => `<button class="sub-scene-btn ${i === 0 ? 'active' : ''}" data-sub="${key}">${subScenes[key].icon} ${subScenes[key].title}</button>`).join('')}</div><div class="sub-lines"></div>`;
+        
+        let currentCardId = `askroad_${Object.keys(subScenes)[0]}`;
+        let currentLinesList = [];
+        
+        function renderSub(key) {
+            currentCardId = `askroad_${key}`;
+            const subData = subScenes[key];
+            const lines = subData.lines;
+            currentLinesList = lines.map(l => l.line);
+            const subDiv = container.querySelector('.sub-lines');
+            subDiv.innerHTML = '';
+            lines.forEach((l, idx) => {
+                const div = document.createElement('div');
+                div.className = 'dialog-line';
+                div.setAttribute('data-translation-tw', l.trans_tw);
+                div.setAttribute('data-translation-cn', l.trans_cn);
+                div.setAttribute('data-translation', currentLang === 'tw' ? l.trans_tw : l.trans_cn);
+                div.innerHTML = `<span class="character">${l.role}：</span><span class="yue-text">${l.line}</span><button class="audio-icon">🎵</button>`;
+                div.onclick = (e) => { if (!e.target.classList.contains('audio-icon')) playSingle(currentCardId, l.line, idx); };
+                div.querySelector('.audio-icon').onclick = (e) => { e.stopPropagation(); playSingle(currentCardId, l.line, idx); };
+                subDiv.appendChild(div);
+            });
+            const newCircle = container.querySelector('.play-all-circle');
+            newCircle.replaceWith(newCircle.cloneNode(true));
+            const finalCircle = container.querySelector('.play-all-circle');
+            finalCircle.onclick = (e) => { e.stopPropagation(); playSentences(currentCardId, currentLinesList, container); };
+        }
+        
+        renderSub(Object.keys(subScenes)[0]);
+        container.querySelectorAll('.sub-scene-btn').forEach(btn => {
+            btn.onclick = () => {
+                container.querySelectorAll('.sub-scene-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderSub(btn.dataset.sub);
+            };
+        });
+    }
+
+    // ======================= 聽力挑戰渲染 =======================
+    function renderListenChallenge(listenData) {
+        const container = document.getElementById('listenOptions');
+        if (!container || !listenData) return;
+        const isTw = (currentLang === 'tw');
+        container.innerHTML = '';
+        listenData.options.forEach(opt => {
+            const pill = document.createElement('div');
+            pill.className = 'option-pill';
+            pill.textContent = isTw ? opt.text_tw : opt.text_cn;
+            pill.setAttribute('data-ans', opt.correct);
+            pill.onclick = function() {
+                container.querySelectorAll('.option-pill').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            };
+            container.appendChild(pill);
+        });
+    }
+
+    // ======================= 詞彙配對渲染 =======================
+    function renderMatchGame(matchData) {
+        const grid = document.getElementById('matchGrid');
+        if (!grid || !matchData) return;
+        const isTw = (currentLang === 'tw');
+        let items = [];
+        matchData.pairs.forEach(pair => {
+            items.push({ text: pair.yue, type: 'yue', key: pair.key, displayText: pair.yue });
+            items.push({ text: isTw ? pair.trans_tw : pair.trans_cn, type: 'cn', key: pair.key, displayText: isTw ? pair.trans_tw : pair.trans_cn });
+        });
+        items.sort(() => Math.random() - 0.5);
+        grid.innerHTML = '';
+        items.forEach(it => {
+            const card = document.createElement('div');
+            card.className = 'match-card';
+            card.textContent = it.displayText;
+            card.setAttribute('data-type', it.type);
+            card.setAttribute('data-key', it.key);
+            card.onclick = () => handleMatchClick(card, grid);
+            grid.appendChild(card);
+        });
+        document.getElementById('matchResult').innerHTML = '';
+        selectedMatchCard = null;
+    }
+
+    function handleMatchClick(card, grid) {
+        if (card.classList.contains('matched')) return;
+        if (!selectedMatchCard) {
+            selectedMatchCard = card;
+            card.style.borderColor = '#C52A2A';
+            return;
+        }
+        const first = selectedMatchCard;
+        const second = card;
+        const match = (first.getAttribute('data-key') === second.getAttribute('data-key') && 
+                       first.getAttribute('data-type') !== second.getAttribute('data-type'));
+        const resultDiv = document.getElementById('matchResult');
+        if (match) {
+            first.classList.add('matched');
+            second.classList.add('matched');
+            resultDiv.innerHTML = '✅ 配對成功！';
+            resultDiv.style.color = '#2b7a4b';
+        } else {
+            resultDiv.innerHTML = '❌ 配對錯誤，再試一次';
+            resultDiv.style.color = '#C52A2A';
+        }
+        first.style.borderColor = '';
+        selectedMatchCard = null;
+        
+        const allCards = grid.querySelectorAll('.match-card');
+        const allMatched = Array.from(allCards).every(c => c.classList.contains('matched'));
+        if (allMatched && allCards.length) resultDiv.innerHTML = '🎉 完美過關！';
+    }
+
+    // ======================= 語言切換 =======================
+    function setLanguage(lang) {
+        currentLang = lang;
+        const isTw = (lang === 'tw');
+        
+        document.getElementById('mainTitle').innerHTML = isTw ? '🎙️ 懸浮句子➔點擊發聲' : '🎙️ 悬浮句子➔点击发声';
+        document.getElementById('langToggleBtn').innerHTML = isTw ? '📖 简体切换' : '📖 繁體切換';
+        
+        document.querySelectorAll('.dialog-line').forEach(line => {
+            const trans = isTw ? line.getAttribute('data-translation-tw') : line.getAttribute('data-translation-cn');
+            if (trans) line.setAttribute('data-translation', trans);
+        });
+        
+        if (lessonData.listenChallenge) {
+            const listenContainer = document.getElementById('listenOptions');
+            if (listenContainer) {
+                const options = listenContainer.querySelectorAll('.option-pill');
+                lessonData.listenChallenge.options.forEach((opt, idx) => {
+                    if (options[idx]) options[idx].textContent = isTw ? opt.text_tw : opt.text_cn;
+                });
+            }
+        }
+        
+        if (lessonData.matchGame) {
+            renderMatchGame(lessonData.matchGame);
+        }
+    }
+
+    // ======================= 初始化 =======================
+    function init() {
+        for (const [cardId, scene] of Object.entries(lessonData.scenes)) {
+            if (cardId === 'askroadGroupCard') {
+                buildAskroadCard(scene);
+            } else {
+                buildTheatreCard(cardId, scene);
+            }
+        }
+        
+        if (lessonData.listenChallenge) renderListenChallenge(lessonData.listenChallenge);
+        if (lessonData.matchGame) renderMatchGame(lessonData.matchGame);
+        
+        document.querySelector('.check-listen')?.addEventListener('click', () => {
+            const selected = document.querySelector('#listenOptions .option-pill.selected');
+            const resultDiv = document.getElementById('listenRes');
+            if (!selected) { resultDiv.innerText = '請揀選答案'; return; }
+            const isCorrect = selected.getAttribute('data-ans') === 'true';
+            resultDiv.innerText = isCorrect ? '✔️ 答對了！' : '❌ 再試一次';
+            resultDiv.style.color = isCorrect ? '#2b7a4b' : '#C52A2A';
+        });
+        
+        document.querySelectorAll('.module-card').forEach(card => {
+            card.onclick = () => {
+                document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+                document.getElementById(card.dataset.module + 'Panel').classList.add('active');
+                stopPlaying();
+            };
+        });
+        
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.scene-group').forEach(g => g.classList.remove('active-group'));
+                document.getElementById(`cat-${btn.dataset.cat}`).classList.add('active-group');
+                stopPlaying();
+            };
+        });
+        
+        document.querySelectorAll('.jump-btn').forEach(btn => {
+            btn.onclick = () => { const el = document.getElementById(btn.dataset.target); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+        });
+        
+        document.getElementById('langToggleBtn').onclick = () => {
+            const newLang = currentLang === 'tw' ? 'cn' : 'tw';
+            setLanguage(newLang);
+        };
+    }
+    
+    init();
+    setLanguage('tw');
+</script>
+</body>
+</html>
